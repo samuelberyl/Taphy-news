@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAPHY NEWS 📰 | Homabay News Today</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2;color:#222}
+nav{background:#cc0000;padding:13px;display:flex;justify-content:center;gap:13px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:10}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:13px;flex-shrink:0}
+.topbar{background:#111;color:white;padding:10px 15px;display:flex;justify-content:space-between;font-size:13px}
+.topbar span{color:#ffcc00}
+.ticker{background:#ffcc00;color:#111;padding:10px;overflow:hidden;white-space:nowrap;font-weight:bold}
+.ticker span{display:inline-block;animation:scroll 18s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.hero{padding:30px 15px;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),linear-gradient(135deg,#cc0000,#000);color:white;text-align:center}
+.hero h1{font-size:36px;line-height:1.2}
+.hero p{margin:8px 0;color:#ddd}
+.btn{background:#cc0000;color:white;padding:12px 26px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px}
+.btn2{border:2px solid white;color:white;padding:10px 26px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:white}
+.cats button{background:#eee;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+.cats button.on{background:#cc0000;color:white}
+.section{padding:18px 12px;max-width:750px;margin:auto}
+.featured{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
+.featured .img{font-size:80px;text-align:center;padding:25px;background:#ffe6e6}
+.featured-info{padding:16px;text-align:left}
+.featured-info h2{font-size:20px;line-height:1.3}
+.featured-info p{color:#555;line-height:1.6;margin:8px 0}
+.badge{background:#cc0000;color:white;font-size:11px;padding:4px 10px;border-radius:10px}
+.meta{font-size:12px;color:#888}
+.news{background:white;padding:14px;border-radius:12px;display:flex;gap:12px;text-align:left;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer}
+.news .thumb{font-size:45px}
+.news-info{flex:1}
+.news-info h3{font-size:15px;line-height:1.3}
+.news-info p{font-size:13px;color:#666;margin:4px 0;line-height:1.5}
+.news-info .meta{font-size:11px}
+.likeBtn{background:#eee;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;cursor:pointer;margin-right:5px;font-size:12px}
+.likeBtn.liked{background:#cc0000;color:white}
+.weather{background:linear-gradient(135deg,#00aaff,#0044aa);color:white;padding:18px;border-radius:14px;text-align:center}
+.weather h2{color:white}
+.poll{background:white;padding:18px;border-radius:14px;margin:14px 0}
+.poll button{width:100%;background:#eee;border:none;padding:12px;border-radius:10px;margin:6px 0;font-weight:bold;cursor:pointer;text-align:left}
+.poll button:hover{background:#ffcc00}
+.bar{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:4px 0 10px}
+#bar1,#bar2{height:100%;background:#cc0000;transition:0.5s}
+.commentbox{background:white;padding:18px;border-radius:14px;margin:14px 0;text-align:left}
+input,textarea{padding:12px;border-radius:12px;border:1px solid #ddd;width:100%;margin:8px 0}
+.postbtn{background:#cc0000;color:white;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer}
+footer{padding:25px;background:#111;color:#aaa;text-align:center}
+footer a{color:#ffcc00;text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#home">🏠 Home</a>
+<a href="#news">📰 News</a>
+<a href="#sports">⚽ Sports</a>
+<a href="#weather">🌤️ Weather</a>
+<a href="#poll">📊 Poll</a>
+</nav>
+
+<div class="topbar"><span id="todayDate">Homabay</span><span>📺 LIVE TV</span><span>☀️ 27°C Sunny</span></div>
+
+<div class="ticker"><span>🔴 BREAKING: Homabay wins County Football Cup! &nbsp;|&nbsp; 🔴 BREAKING: New Market Opens in Homabay Town! &nbsp;|&nbsp; 🔴 BREAKING: Taphy News Hits 10,000 Readers! &nbsp;|&nbsp;</span></div>
+
+<div class="hero" id="home">
+<h1>📰 TAPHY NEWS</h1>
+<p>Homabay's #1 News! True, Fast & Free!</p>
+<a class="btn" href="#news">Read News 📰</a>
+<a class="btn2" href="#sports">Sports ⚽</a>
+<p style="margin-top:10px">👁️ 10,000+ Readers Today | ⭐ Trusted in Homabay</p>
+</div>
+
+<div class="cats">
+<button class="on" onclick="setCat('All',this)">All News</button>
+<button onclick="setCat('Sports',this)">⚽ Sports</button>
+<button onclick="setCat('Politics',this)">🏛️ Politics</button>
+<button onclick="setCat('Entertainment',this)">🎬 Entertainment</button>
+<button onclick="setCat('Education',this)">📚 Education</button>
+</div>
+
+<div class="section" id="news">
+<div class="featured" onclick="openNews('Homabay Wins Big Football Cup!')">
+<div class="img">🏆⚽</div>
+<div class="featured-info">
+<span class="badge">🔴 BREAKING</span> <span class="badge" style="background:#ffcc00;color:#111">SPORTS</span>
+<h2>Homabay Wins Big Football Cup! Town Celebrates All Night!</h2>
+<p>Homabay FC beat Kisumu FC 3-1 in a thrilling final at Homabay Stadium. Goals by Taphy (2) and Brian (1) made history...</p>
+<p class="meta">By Taphy Samson | 2 hours ago | 👁️ 5,200 views</p>
+<button class="likeBtn" onclick="likeNews(this,event)">❤️ Like (124)</button>
+<button class="likeBtn" onclick="shareNews(event)">📤 Share</button>
+</div>
+</div>
+
+<div id="newsList"></div>
+</div>
+
+<div class="section" id="weather">
+<div class="weather">
+<h2>🌤️ Homabay Weather Today</h2>
+<div style="font-size:60px">☀️</div>
+<h1 style="font-size:40px">27°C</h1>
+<p>Sunny & Warm | Chance of Rain: 10%<br>Tomorrow: 26°C - Cloudy | Friday: 28°C - Sunny</p>
+<p style="margin-top:10px">🧥 Advice: Wear light clothes, carry water!</p>
+</div>
+</div>
+
+<div class="section" id="poll">
+<div class="poll">
+<h2>📊 POLL OF THE DAY</h2>
+<p style="font-weight:bold">Who is the best football team in Homabay?</p>
+<button onclick="vote('Gor Mahia',this)">⚽ Gor Mahia</button>
+<div class="bar"><div id="bar1" style="width:45%"></div></div>
+<button onclick="vote('Homabay FC',this)">⚽ Homabay FC</button>
+<div class="bar"><div id="bar2" style="width:55%"></div></div>
+<p id="pollResult" style="font-weight:bold;color:#cc0000">Total Votes: 1,250 - Vote now!</p>
+</div>
+</div>
+
+<div class="section">
+<div class="commentbox">
+<h2>💬 What Do You Think?</h2>
+<input type="text" id="commentName" placeholder="Your Name">
+<textarea id="commentText" placeholder="Write your comment..." rows="2"></textarea>
+<button class="postbtn" onclick="postComment()">Post Comment 💬</button>
+<div id="comments" style="margin-top:12px">
+<p><b>Mary Akinyi:</b> Homabay FC is the best! I was there! 🏆</p>
+<p><b>Brian:</b> Taphy News is better than Citizen! 😂</p>
+</div>
+</div>
+</div>
+
+<div class="section" id="sports">
+<h2>⚽ Sports News</h2>
+<div style="background:white;padding:15px;border-radius:12px;line-height:2;text-align:left">
+⚽ <b>Gor Mahia vs AFC Leopards:</b> Derby this Sunday 4PM!<br>
+🏀 <b>Basketball:</b> Homabay High wins regional cup!<br>
+🏃 <b>Athletics:</b> Mary from Ndhiwa wins 100m race!
+</div>
+</div>
+
+<footer>
+<h3>📰 TAPHY NEWS</h3>
+<p>Homabay Town, Kenya | News Desk: 0700 000 000</p>
+<p><a href="https://wa.me/254700000000">Send Us News 📱</a> | <a href="mailto:achien512r@gmail.com">Email</a></p>
+<p style="margin-top:10px">© 2026 Taphy News. All Rights Reserved.</p>
+</footer>
+
+<script>
+let newsData=[
+{title:'New Market Opens in Homabay Town!',cat:'Politics',emoji:'🏪',desc:'Governor opens new modern market. 500 traders get new stalls!',views:'3,400'},
+{title:'Taphy DJ Wins DJ Competition!',cat:'Entertainment',emoji:'🎧',desc:'DJ Taphy beats 20 DJs in Homabay! Crowd went crazy!',views:'4,100'},
+{title:'Top Student From Homabay Gets A in KCSE!',cat:'Education',emoji:'🎓',desc:'Mary Akinyi from Homabay Girls scores A plain! Whole town proud!',views:'2,800'},
+{title:'Lake Victoria Fishermen Catch Big Fish!',cat:'Sports',emoji:'🐟',desc:'Fisherman catches 50kg Nile Perch! Biggest this year!',views:'2,200'},
+{title:'New Hospital Opens in Ndhiwa!',cat:'Politics',emoji:'🏥',desc:'New hospital will help 10,000 people in Ndhiwa and Rangwe!',views:'3,900'},
+{title:'Comedian Funny Mama Show Sold Out!',cat:'Entertainment',emoji:'😂',desc:'Funny Mama show in Homabay sold out in 1 hour!',views:'3,100'},
+];
+let currentCat='All';
+function renderNews(){
+  let filtered=newsData.filter(n=> currentCat=='All' || n.cat==currentCat);
+  let html='';
+  filtered.forEach(n=>{
+    html+='<div class="news" onclick="openNews(\''+n.title+'\')"><div class="thumb">'+n.emoji+'</div><div class="news-info"><h3>'+n.title+'</h3><p>'+n.desc+'</p><p class="meta">'+n.cat+' | 👁️ '+n.views+' views | Taphy News</p></div></div>';
+  });
+  document.getElementById('newsList').innerHTML=html;
+}
+function setCat(cat,btn){
+  currentCat=cat;
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderNews();
+}
+function openNews(title){ alert('📰 '+title+'\n\nFull story coming soon! Stay tuned to Taphy News!'); }
+function likeNews(btn,e){
+  e.stopPropagation();
+  if(btn.classList.contains('liked')){ btn.classList.remove('liked'); btn.innerText='❤️ Like (124)'; }
+  else{ btn.classList.add('liked'); btn.innerText='❤️ Liked (125)'; }
+}
+function shareNews(e){ e.stopPropagation(); alert('Link copied! Share with friends! 📤'); }
+let votes1=45, votes2=55;
+function vote(team,btn){
+  if(team=='Gor Mahia') votes1+=5; else votes2+=5;
+  let total=votes1+votes2;
+  document.getElementById('bar1').style.width=(votes1/total*100)+'%';
+  document.getElementById('bar2').style.width=(votes2/total*100)+'%';
+  document.getElementById('pollResult').innerText='You voted for '+team+'! Gor: '+Math.round(votes1/total*100)+'% | Homabay FC: '+Math.round(votes2/total*100)+'%';
+}
+function postComment(){
+  let name=document.getElementById('commentName').value||'Anonymous';
+  let text=document.getElementById('commentText').value;
+  if(!text){ alert('Write a comment first!'); return; }
+  document.getElementById('comments').innerHTML+='<p><b>'+name+':</b> '+text+'</p>';
+  document.getElementById('commentText').value='';
+}
+document.getElementById('todayDate').innerText=new Date().toDateString()+' | Homabay';
+renderNews();
+</script>
+
+</body>
+</html>
